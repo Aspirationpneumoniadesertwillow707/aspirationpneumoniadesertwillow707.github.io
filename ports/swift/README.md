@@ -45,7 +45,7 @@ As a library: `encode(_:size:ecc:mode:type:logo:)` → `Code`,
   (`Prism.encode`) on every tested case — same RS codewords, same shuffle,
   same padding, same header.
 - PNGs written by this port **decode to identical bytes in the live JS reader**
-  (`fast-reader.html` worker, run unmodified): verified across all six sizes in
+  (`reader-lab.html` worker, run unmodified): verified across all six sizes in
   both colour and black-and-white modes.
 - This decoder reads **PNGs created by the live JS creator** back to the exact
   original bytes on the full 40-case test set: empty, 1 byte, text with `&` and

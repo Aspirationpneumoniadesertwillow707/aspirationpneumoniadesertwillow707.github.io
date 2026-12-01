@@ -304,7 +304,7 @@ function hookCreate(){
 function boot(){
   // Create page (use.html generate tab).
   hookCreate();
-  // Reader result: use.html / fast-reader.html share #result; camera page uses #value inside #result.
+  // Reader result: use.html / reader-lab.html share #result; camera page uses #value inside #result.
   const r=document.querySelector('#result');
   if(r){
     if(document.querySelector('#value'))hookResult(document.querySelector('#value'),r);

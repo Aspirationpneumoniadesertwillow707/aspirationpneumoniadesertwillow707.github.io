@@ -560,7 +560,7 @@ var chainOrder = []struct {
 	name string
 	fn   func(*ImageData) *ImageData
 }{
-	// Build 118 order (sha1 259e8f26 of fast-reader.html). Data table: re-order here on chain re-sync.
+	// Build 118 order (sha1 259e8f26 of reader-lab.html). Data table: re-order here on chain re-sync.
 	{"gl5", glmk(20, 2, 10)},
 	{"gl3", glmk(16, 2, 10)},
 	{"liftdn", trLiftdn},

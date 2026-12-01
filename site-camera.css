@@ -1,4 +1,4 @@
-/* Apple-style polish overrides for fast-camera.html — additive only, load after the page's own styles.
+/* Apple-style polish overrides for scan.html — additive only, load after the page's own styles.
    Changes fonts, buttons, spacing and the header; touches no IDs, markup or JS. */
 body{font-family:Poppins,system-ui,sans-serif;background:#000;-webkit-font-smoothing:antialiased}
 main>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
