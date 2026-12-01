@@ -7,7 +7,7 @@ var make=$('createBtn'),prev=$('preview'),nav=document.querySelector('nav[role=t
 if(!make||!prev||!nav)return;
 var SCAN='https://getcombcode.github.io/use.html#scan';
 try{SCAN=new URL('use.html#scan',location.href.split('#')[0]).href}catch(e){}
-var p=document.createElement('section');p.id='firstRun';p.setAttribute('aria-label','Quick start');
+var p=document.createElement('section');p.id='firstRun';p.setAttribute('aria-label','Getting started');
 p.innerHTML='<div class="frHead"><h2>Try it in 10 seconds</h2><button class="frSkip" type="button">Hide</button></div><ol>'+
 '<li id="frS1"><span class="frNum">1 · Make</span><h3>Here is a sample code</h3><p>It holds the words <strong>Hello, Comb!</strong>. Change the text below and press Make my code for your own.</p><canvas class="frCode" id="frCode" width="10" height="10" aria-label="Sample Comb Code"></canvas></li>'+
 '<li id="frS2"><span class="frNum">2 · Get the scanner</span><h3 class="frDesktop">Open it on your phone</h3><h3 class="frPhoneOnly">You are on your phone</h3>'+
