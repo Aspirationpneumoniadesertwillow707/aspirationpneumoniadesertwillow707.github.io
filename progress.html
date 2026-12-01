@@ -1,0 +1,72 @@
+<!doctype html><!-- Comb Code, Copyright (c) 2026 Avi Shor. Free to use, with or without credit. See LICENSE.md. No warranty. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><title>Comb Code · Build status</title><meta name="description" content="What Comb Code reads today, what is measured, and what is being proven next.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="brand/icon-32.png"><link rel="apple-touch-icon" href="brand/icon-180.png"><link rel="stylesheet" href="site.css">
+<style>
+:root{color-scheme:light;--ink:#251f21;--muted:#585254;--line:#eae9ea;--teal:#367464;--ground:#F4F4F6;--red:#c32434}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+.pg{max-width:980px;margin:0 auto;padding:0 22px 20px}
+.pg h1{font-size:44px;line-height:1.1;margin:40px 0 10px;font-weight:700;letter-spacing:-.01em}
+.pg .lede{font-size:18px;color:var(--muted);max-width:38em;margin:0}
+.pg .asof{font-size:13px;color:var(--muted);margin:14px 0 0}
+.pg h2{font-size:26px;line-height:1.2;margin:44px 0 12px;font-weight:600}
+.pg a{color:var(--teal);font-weight:600}.pg a:focus-visible,.pg summary:focus-visible{outline:3px solid #9ac8bb;outline-offset:2px;border-radius:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:24px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.card .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card .v{font-size:34px;line-height:1.1;font-weight:700;margin:6px 0 4px}
+.card p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.card.warn{background:var(--ground);border-color:var(--ground)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}.ok{background:#e3f0ec;color:#245246}.no{background:#f9e3e5;color:#8d1a27}.part{background:#fbf0d4;color:#A65200}
+.pg ul{padding-left:20px}.pg li{margin:8px 0}
+.note{background:var(--ground);border-radius:14px;padding:18px 20px;margin-top:18px}
+details.log{border:1px solid var(--line);border-radius:16px;margin-top:14px;background:#fff}
+details.log>summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.log>summary::-webkit-details-marker{display:none}
+details.log>summary:after{content:"+";font-size:24px;line-height:1;color:var(--muted)}details.log[open]>summary:after{content:"\2212"}
+.logbody{padding:0 20px 20px;border-top:1px solid var(--line)}
+.logbody section{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:22px 0!important;margin:0!important}
+.logbody h1{font-size:22px;line-height:1.25;margin:8px 0 8px;font-weight:600}.logbody h2{font-size:16px;margin:18px 0 6px;font-weight:600}
+.logbody p,.logbody li{font-size:14.5px;overflow-wrap:anywhere}.logbody small{color:var(--muted);font-size:12px;letter-spacing:.04em}
+.logbody aside{background:var(--ground);padding:14px;border-radius:10px;font-size:14px}
+@media(max-width:560px){.pg{padding:0 16px 16px}.pg h1{font-size:34px;margin-top:28px}.pg h2{font-size:22px}.card .v{font-size:30px}.tbl th:nth-child(3),.tbl td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style><link rel="stylesheet" href="a11y.css"><link rel="stylesheet" href="controls-motion.css"><meta property="og:type" content="website"><meta property="og:title" content="Comb Code · Build status"><meta property="og:description" content="A color code that holds more."><meta property="og:url" content="https://getcombcode.github.io/progress.html"><meta property="og:image" content="https://getcombcode.github.io/brand/share-banner-1200x630.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Comb Code · Build status"><meta name="twitter:description" content="A color code that holds more."><meta name="twitter:image" content="https://getcombcode.github.io/brand/share-banner-1200x630.png?v=2"></head><body><div class="sbstrip"><i style="background:#D7263D"></i><i style="background:#F77F00"></i><i style="background:#F5C518"></i><i style="background:#2DB35A"></i><i style="background:#00B8D9"></i><i style="background:#2E5BFF"></i><i style="background:#B5179E"></i></div><div class="sitebar"><div class="sb-in"><a class="brand" href="index.html" aria-label="Comb Code home"><img class="full" src="brand/logo-horizontal.png" alt="Comb Code"><img class="ic" src="brand/icon-192.png" alt=""></a><div class="sl"><a href="index.html">Home</a><a href="use.html">Use</a><a href="comb.html">Advanced</a><a href="docs.html">Docs</a></div><a class="scanpill" href="fast-camera.html"><span class="l">Scan a code</span><span class="s">Scan</span></a></div></div><main class="pg">
+<h1>Where Comb stands.</h1>
+<p class="lede">What it reads today, what has been measured, and what is being proven next. Every figure here comes from the repository test runs.</p>
+<p class="asof">Figures are from desktop tests on generated images, taken from the repository test runs, the latest on 22 November 2026.</p>
+
+<div class="cards">
+<div class="card"><div class="k">Reader, one-second limit</div><div class="v">490 / 720</div><p>Exact payloads within a one-second limit on the 720-image generated set (desktop). No wrong payloads observed.</p></div>
+<div class="card"><div class="k">Reader, extended time</div><div class="v">719 / 720</div><p>Exact payloads on the same set with a 30-second limit (desktop). No wrong payloads observed.</p></div>
+<div class="card"><div class="k">Next up</div><div class="v">Phone parity</div><p>Physical phone-camera testing is the next milestone; every figure on this page is from desktop tests so far.</p></div>
+</div>
+
+<h2>What works</h2>
+<div class="tw"><table class="tbl"><tr><th>Item</th><th>Status</th><th>Detail</th></tr>
+<tr><td>Make a code</td><td><span class="tag ok">Works</span></td><td>Text or link, six sizes, color or black and white, error correction. Up to 4,561 bytes in color.</td></tr>
+<tr><td>Read from a saved photo</td><td><span class="tag ok">Works</span></td><td>Offline, in the browser, nothing uploaded. Only a payload that passes its checksum is ever shown.</td></tr>
+<tr><td>Wrong answers</td><td><span class="tag ok">None observed</span></td><td>Zero wrong payloads in the matched tests. A failed read says so rather than guessing.</td></tr>
+<tr><td>Live camera</td><td><span class="tag part">In testing</span></td><td>Tested in desktop and emulated phone browsers with synthetic camera input.</td></tr>
+<tr><td>Real phone cameras</td><td><span class="tag part">Next round</span></td><td>Physical phone-camera scans are the next test round.</td></tr>
+<tr><td>Printed codes</td><td><span class="tag part">Next round</span></td><td>Laser/inkjet print, glossy/matte and outdoor/half-shadow tests are the next round.</td></tr>
+</table></div>
+
+<h2>In progress</h2>
+<ul>
+<li>The supplied dense, blurry, purple-tinted color JPEG is the current recovery target.</li>
+<li>The supplied glare photo reads when the reader is given extended time.</li>
+<li>One case in the 720-image set still does not read within the 30-second limit.</li>
+<li>Heavy damage: the old 0.1.1 baseline read 48.6% of images with 10% occlusion plus glare, against a 90% target. That set is queued for a re-run on the current reader.</li>
+<li>QR density is being measured in a separate comparison against QR readers; results land here once checked.</li>
+</ul>
+<div class="note"><b>How to read these numbers.</b> They come from generated test images on a desktop browser. They measure this desktop browser; phone and QR-app comparisons are the next step. Where a result varied with timing, the test report says so.</div>
+
+<h2>Try it</h2>
+<p class="pager"><a href="use.html">Make and scan a code</a> &nbsp;·&nbsp; <a href="fast-reader.html">Reader lab</a> &nbsp;·&nbsp; <a href="simulator.html">Stress simulator</a> &nbsp;·&nbsp; <a href="test-report.json">Download the first test report</a> &nbsp;·&nbsp; <a href="docs.html#measured">Measured figures in Docs</a></p>
+
+</main><script src="comb-pwa.js"></script>
+<div class="sitefoot"><div class="pcredit-in" style="margin-bottom:8px">Comb Code by <a href="https://getcombcode.github.io/">Avi Shor</a> &middot; <a href="license.html">License</a></div><a href="landing.html">Home</a><a href="use.html">Use</a><a href="comb.html">Advanced</a><a href="docs.html">Docs</a><a href="install.html">Install</a><a href="https://github.com/getcombcode/getcombcode.github.io">GitHub</a></div>
+<script>if(location.hash==="#log"){var d=document.getElementById("log");if(d)d.open=true}</script>
+<script src="motion.js"></script></body></html>

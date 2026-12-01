@@ -1,0 +1,242 @@
+{
+  "version": "0.1.2",
+  "date": "2026-11-19",
+  "method": "10 independent seeded batches of 50 trials per level. No scene geometry passed to the reader. Standard and independent 3D cylinder tests use original hex-cell format, no added markers. Synthetic only, not physical-print validation.",
+  "levels": [
+    {
+      "name": "geometry/noise",
+      "attempted": 500,
+      "pass": 500,
+      "failures": {
+        "detect": 0,
+        "hypothesis": 0,
+        "header": 0,
+        "RS": 0,
+        "CRC": 0,
+        "too small": 0,
+        "other": 0
+      },
+      "rate": 1.0
+    },
+    {
+      "name": "cast/lighting",
+      "attempted": 500,
+      "pass": 491,
+      "failures": {
+        "detect": 0,
+        "hypothesis": 8,
+        "header": 1,
+        "RS": 0,
+        "CRC": 0,
+        "too small": 0,
+        "other": 0
+      },
+      "rate": 0.982
+    },
+    {
+      "name": "10% occlusion/glare",
+      "attempted": 500,
+      "pass": 243,
+      "failures": {
+        "detect": 0,
+        "hypothesis": 13,
+        "header": 0,
+        "RS": 223,
+        "CRC": 21,
+        "too small": 0,
+        "other": 0
+      },
+      "rate": 0.486
+    },
+    {
+      "name": "hard-color",
+      "attempted": 500,
+      "pass": 194,
+      "failures": {
+        "hypothesis": 304,
+        "header": 1,
+        "RS": 1
+      },
+      "rate": 0.388
+    },
+    {
+      "name": "cylinder",
+      "attempted": 500,
+      "pass": 14,
+      "failures": {
+        "hypothesis": 479,
+        "header": 2,
+        "RS": 3,
+        "too small": 1,
+        "CRC": 1
+      },
+      "rate": 0.028
+    }
+  ],
+  "seeds": [
+    {
+      "standard": 2709266470,
+      "hard": 1369952547
+    },
+    {
+      "standard": 2709266520,
+      "hard": 1369952597
+    },
+    {
+      "standard": 2709266570,
+      "hard": 1369952647
+    },
+    {
+      "standard": 2709266620,
+      "hard": 1369952697
+    },
+    {
+      "standard": 2709266670,
+      "hard": 1369952747
+    },
+    {
+      "standard": 2709266720,
+      "hard": 1369952797
+    },
+    {
+      "standard": 2709266770,
+      "hard": 1369952847
+    },
+    {
+      "standard": 2709266820,
+      "hard": 1369952897
+    },
+    {
+      "standard": 2709266870,
+      "hard": 1369952947
+    },
+    {
+      "standard": 2709266920,
+      "hard": 1369952997
+    }
+  ],
+  "generatorExports": {
+    "clean": [
+      15,
+      15
+    ],
+    "light": [
+      15,
+      15
+    ],
+    "medium": [
+      15,
+      15
+    ],
+    "strongest": [
+      12,
+      15
+    ]
+  },
+  "negativeImages": {
+    "rejected": 20,
+    "tested": 20
+  },
+  "simulator": "simulator.html",
+  "oracleNote": "Simulator batches default to ideal-geometry-recoverable scenes and count exclusions. This older500-per-level baseline is not oracle-filtered.",
+  "limitations": "Cylinder and heavy occlusion/glare remain unreliable. No guarantee of zero failures or false positives.",
+  "candidate013": {
+    "pairedSeeds": [
+      12345,
+      96421
+    ],
+    "trialsPerCategory": 60,
+    "perspective": {
+      "legacy": 40,
+      "newReader": 59
+    },
+    "cylinder": {
+      "legacy": 6,
+      "newReader": 27
+    },
+    "oracleFiltered": false,
+    "negativeRejected": 75,
+    "negativeTested": 75,
+    "note": "Small paired varied-text scene samples. Not real-camera validation. Mixed severe stress remains0/30."
+  },
+  "candidate014": {
+    "oracleFiltered": true,
+    "seeds": [
+      12345,
+      96421
+    ],
+    "generated": 150,
+    "excluded": 110,
+    "retained": 40,
+    "previous013": 7,
+    "new014": 15,
+    "wrongBytes": 0,
+    "negativeTested": 100,
+    "negativeRejected": 100,
+    "note": "Small paired two-seed mixed-stress sample. Synthetic, not real-camera validation."
+  },
+  "interface015": {
+    "sameAlgorithmsAs": "0.1.4",
+    "environment": "Android Chrome emulation",
+    "maxUiTimerGapMs": {
+      "before": 1568.1,
+      "after": 15
+    },
+    "sameDecodedBytes": true,
+    "workerUnavailableFallbackPass": true,
+    "note": "Not a physical-phone measurement. No accuracy improvement claimed for this interface change."
+  },
+  "geometryUpdate016": {
+    "version": "0.1.6",
+    "baselineVersion": "0.1.5",
+    "method": "Paired pixel-only decoding, renderer-mesh oracle filters readable scenes. Synthetic only.",
+    "variedCylinder": {
+      "sampled": 53,
+      "excluded": 8,
+      "attempted": 45,
+      "before": 21,
+      "after": 25,
+      "mismatch": 0
+    },
+    "mixed": {
+      "sampled": 150,
+      "excluded": 110,
+      "attempted": 40,
+      "before": 15,
+      "after": 19,
+      "mismatch": 0
+    },
+    "variedPerspective": {
+      "sampled": 31,
+      "excluded": 1,
+      "attempted": 30,
+      "before": 30,
+      "after": 30
+    },
+    "negative": {
+      "attempted": 100,
+      "rejected": 100
+    },
+    "clean": {
+      "attempted": 24,
+      "pass": 24
+    },
+    "rs": {
+      "attempted": 1000,
+      "pass": 1000
+    }
+  },
+  "debugUpdate017": {
+    "version": "0.1.7",
+    "accuracyAlgorithm": "0.1.6 plus opt-in trace hooks",
+    "debugClean": {
+      "attempted": 12,
+      "pass": 12
+    },
+    "suppliedGreenPhoto": "Hello from Comb!, 72 recorded events, 3 pixel views, CRC pass",
+    "curvedRawPayload": "87 bytes, 498 events, 5 pixel views, CRC pass",
+    "failureTrace": "White negative rejected; trace preserved, repeated ECC events summarized",
+    "ui": "320/390 px no horizontal overflow; simulator trace and JSON download pass in emulated browser",
+    "limits": "120 per repeated ECC event family, 2400 total event cap, 1800 displayed sample dots; no physical-camera validation"
+  }
+  }
