@@ -1,6 +1,6 @@
 # Comb scalar distance-map kernel
 
-FAST and SLOW 0.2.4 embed this C kernel as WebAssembly. It implements the original forward/backward chamfer transforms and inverse-field adjustment. It contains no image identification, payload, header, RS/CRC, expected answer, photograph or lookup logic. The original JavaScript implementation remains as fallback.
+Both readers 0.2.4 embed this C kernel as WebAssembly. It implements the original forward/backward chamfer transforms and inverse-field adjustment. It contains no image identification, payload, header, RS/CRC, expected answer, photograph or lookup logic. The original JavaScript implementation remains as fallback.
 
 ```sh
 python -m ziglang cc -target wasm32-freestanding -O3 -ffp-contract=off -fno-fast-math -nostdlib -Wl,--no-entry -Wl,--export=__heap_base -Wl,--export-memory -Wl,--strip-all -o distance.wasm comb-distance-fields.c
