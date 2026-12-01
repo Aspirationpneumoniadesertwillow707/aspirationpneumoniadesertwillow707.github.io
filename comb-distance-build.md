@@ -1,6 +1,6 @@
 # Comb scalar geometry scoring kernel
 
-FAST 0.2.5 embeds this C kernel alongside the 0.2.4 distance-field transforms. The original JavaScript scoring remains as fallback. The kernel scores the same known cells and header groups, with the original reduction order, interpolation, clipping, trimmed score and double arithmetic. No expected payload, photograph or lookup is embedded. No search attempt, deadline or acceptance threshold changes.
+The bounded reader 0.2.5 embeds this C kernel alongside the 0.2.4 distance-field transforms. The original JavaScript scoring remains as fallback. The kernel scores the same known cells and header groups, with the original reduction order, interpolation, clipping, trimmed score and double arithmetic. No expected payload, photograph or lookup is embedded. No search attempt, deadline or acceptance threshold changes.
 
 ```sh
 python -m ziglang cc -target wasm32-freestanding -O3 -ffp-contract=off -fno-fast-math -nostdlib -Wl,--no-entry -Wl,--export=__heap_base -Wl,--export-memory -Wl,--strip-all -o score.wasm comb-distance.c

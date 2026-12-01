@@ -1,6 +1,6 @@
 # Comb scalar geometry and optimizer kernel
 
-SLOW 0.1.9 embeds this arithmetic-only C kernel as WebAssembly, with the previous JavaScript geometry and optimizer kept as fallback. It includes residuals, analytic derivatives, normal-equation sums, Gaussian blur, the existing damped optimizer loop and its 12-by-12 Gaussian elimination solver. It contains no payload acceptance, RS or CRC logic, input photograph, expected payload or answer lookup.
+The unbounded reader 0.1.9 embeds this arithmetic-only C kernel as WebAssembly, with the previous JavaScript geometry and optimizer kept as fallback. It includes residuals, analytic derivatives, normal-equation sums, Gaussian blur, the existing damped optimizer loop and its 12-by-12 Gaussian elimination solver. It contains no payload acceptance, RS or CRC logic, input photograph, expected payload or answer lookup.
 
 ```sh
 python -m ziglang cc -target wasm32-freestanding -O3 -ffp-contract=off -fno-fast-math -nostdlib -Wl,--no-entry -Wl,--export=__heap_base -Wl,--export-memory -Wl,--strip-all -o geometry.wasm comb-geometry.c

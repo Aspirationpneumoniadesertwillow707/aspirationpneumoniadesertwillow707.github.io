@@ -1,6 +1,6 @@
 # Comb illumination normalization kernel
 
-FAST 0.2.6 embeds this scalar C/WebAssembly image module, retaining the original JavaScript normalization when WebAssembly is unavailable. It computes the same channel histograms, 2-percent cutoff, separable maximum filter with edge replication, contrast scaling, and ties-to-even clamped byte output. The original search, deadlines, geometry scoring, header, RS and CRC acceptance remain. No image or expected payload is embedded.
+The bounded reader 0.2.6 embeds this scalar C/WebAssembly image module, retaining the original JavaScript normalization when WebAssembly is unavailable. It computes the same channel histograms, 2-percent cutoff, separable maximum filter with edge replication, contrast scaling, and ties-to-even clamped byte output. The original search, deadlines, geometry scoring, header, RS and CRC acceptance remain. No image or expected payload is embedded.
 
 ```sh
 python -m ziglang cc -target wasm32-freestanding -O3 -ffp-contract=off -fno-fast-math -nostdlib -Wl,--no-entry -Wl,--export=__heap_base -Wl,--export-memory -Wl,--strip-all -o image.wasm comb-normalize.c
