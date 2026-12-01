@@ -113,7 +113,7 @@
         box.classList.add('pi-ok');
         const head = el('div');
         head.append(el('b', null, 'Signed by ' + issuer.name + ' '));
-        if (issuer.url) {
+        if (issuer.url && /^https?:\/\//i.test(issuer.url)) {
           const a = el('a', null, new URL(issuer.url, location.href).hostname);
           a.href = issuer.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
           head.append(a);

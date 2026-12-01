@@ -160,7 +160,7 @@ function renderCard(data){
     if(data.title||data.org)card.append(el('div','',(data.title?data.title+(data.org?' · ':''):'')+(data.org||'')));
     data.phones.forEach(p=>{const r=el('div','pcrow');const a=el('b');const l=el('a');l.href='tel:'+p.replace(/[^+\d]/g,'');l.textContent=p;a.append(l);r.append(el('span','','Phone'),a);card.append(r);});
     data.emails.forEach(p=>{const r=el('div','pcrow');const a=el('b');const l=el('a');l.href='mailto:'+p;l.textContent=p;a.append(l);r.append(el('span','','Email'),a);card.append(r);});
-    data.urls.forEach(p=>{const r=el('div','pcrow');const a=el('b');const l=el('a');l.href=p;l.target='_blank';l.rel='noopener noreferrer';l.textContent=p.replace(/^https?:\/\//,'');a.append(l);r.append(el('span','','Website'),a);card.append(r);});
+    data.urls.forEach(p=>{const r=el('div','pcrow');const a=el('b');if(/^https?:\/\//i.test(p)){const l=el('a');l.href=p;l.target='_blank';l.rel='noopener noreferrer';l.textContent=p.replace(/^https?:\/\//i,'');a.append(l);}else a.append(document.createTextNode(p));r.append(el('span','','Website'),a);card.append(r);});
     if(data.addr){const r=el('div','pcrow');r.append(el('span','','Address'),el('b','',data.addr));card.append(r);}
     const acts=el('div','pcacts');
     const add=el('button','pcpri','Add to contacts');

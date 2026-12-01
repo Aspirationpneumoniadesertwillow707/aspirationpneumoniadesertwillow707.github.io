@@ -1,4 +1,4 @@
-<!doctype html><!-- Comb Code, Copyright (c) 2026 Avi Shor. Free to use, with or without credit. See LICENSE.md. No warranty. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F4F4F6"><link rel="icon" href="brand/icon-32.png"><link rel="apple-touch-icon" href="brand/icon-180.png"><title>Comb Code Secure</title>
+<!doctype html><!-- Comb Code, Copyright (c) 2026 Avi Shor. Free to use, with or without credit. See LICENSE.md. No warranty. --><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F4F4F6"><link rel="icon" href="brand/icon-32.png"><link rel="apple-touch-icon" href="brand/icon-180.png"><title>Comb Code Secure</title>
 <style>section,[id^="pane"]{scroll-margin-top:84px}
 @font-face{font-family:Poppins;font-weight:400;src:url(brand/fonts/Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:600;src:url(brand/fonts/Poppins-SemiBold.ttf)}
@@ -282,7 +282,7 @@ return {beginDecode:ms=>decodeDeadline=performance.now()+ms,CFG,SIZES,HEX,PAL,LA
   function strength(pw) {
     const warnings = []; if (!pw) return { bits: 0, label: 'none', level: 0, warnings: ['Enter a password'] };
     const body = pw.replace(/-/g, '');
-    if (pw.split('-').length >= 6 && /^[A-HJ-NP-Z2-9-]+$/.test(pw) && body.length >= 24) return { bits: Math.floor(body.length * 5), label: 'excellent (random)', level: 4, warnings: [] };
+    { const gs = pw.split('-'); if (gs.length >= 6 && /^[A-HJ-NP-Z2-9-]+$/.test(pw) && body.length >= 24 && new Set(gs).size === gs.length && new Set(body).size >= 12) return { bits: Math.floor(body.length * 5), label: 'excellent (random)', level: 4, warnings: [] }; }
     let pool = 0; if (/[a-z]/.test(pw)) pool += 26; if (/[A-Z]/.test(pw)) pool += 26; if (/[0-9]/.test(pw)) pool += 10; if (/[^A-Za-z0-9]/.test(pw)) pool += 33;
     const uniq = new Set(pw).size; let bits = Math.min(pw.length, uniq * 2) * Math.log2(Math.max(pool, 2));
     const low = pw.toLowerCase();
@@ -381,7 +381,7 @@ $('genpw').onclick=()=>{$('pw').value=PrismSecure.generatePassphrase();$('pw2').
 $('cpw').onclick=async()=>{try{await navigator.clipboard.writeText(lastPw);$('cpw').textContent='Copied'}catch(e){$('cpw').textContent='Copy failed'}setTimeout(()=>$('cpw').textContent='Copy password',1500)};
 $('make').onclick=async()=>{const btn=$('make');try{
  const bytes=new TextEncoder().encode($('msg').value);if(!bytes.length)throw Error('Type something to put in the code');
- const lock=$('dolock').checked,pw=lock?$('pw').value:'';if(lock&&!pw)throw Error('Enter a password, or tap Random. Or untick the lock.');
+ const lock=$('dolock').checked,pw=lock?$('pw').value:'';if(lock&&!pw)throw Error('Enter a password, or tap Random. Or untick the lock.');if(lock&&pw.length<8)throw Error('Use at least 8 characters, or tap Random.');
  if(!lock&&!$('dosign').checked)throw Error('Turn on the lock, the signature, or both.');
  btn.disabled=true;btn.innerHTML='<span class="spin"></span>'+(lock?'Locking (a few seconds)':'Signing');await new Promise(r=>setTimeout(r,40));
  const sign=$('dosign').checked?await getKey():undefined;
@@ -412,6 +412,7 @@ async function scanCanvas(c,pw,trusted){const id=c.getContext('2d').getImageData
 async function show(bytes,pw,trusted){const o=await PrismSecure.open(bytes,{password:pw,trustedFingerprints:trusted||[]});let h='';
  if(!o.secure)h=verdict('warn','!','Plain code, not secured','Anyone can read this one.')+'<div class="msgbox">'+esc(new TextDecoder().decode(o.bytes))+'</div>';
  else{
+  if(!o.signed&&!o.encrypted)h+=verdict('warn','!','Not signed','Anyone could have made this one.');
   if(o.signed){if(!o.signatureValid)h+=verdict('bad','✕','Signature invalid','This code was changed or forged. Do not trust it.');
    else if(o.trusted)h+=verdict('ok','✓','Signature valid, signer trusted','Made by <span class="fp">'+o.signerFingerprint+'</span>, a key you trust.');
    else h+=verdict('warn','?','Signature valid, signer not trusted yet','Unchanged, made by key <span class="fp">'+o.signerFingerprint+'</span>. Only trust it if you know this is their key.<div class="actions" style="justify-content:flex-start"><button class="btn small" id="trustbtn" data-fp="'+o.signerFingerprint+'">Trust this signer</button></div>');}
