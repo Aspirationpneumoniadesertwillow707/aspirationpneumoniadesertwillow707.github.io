@@ -141,7 +141,7 @@
   const api = { identify, onBytes, loadList, fingerprint };
   root.PrismIssuers = api;
 
-  /* Live scanner (fast-camera.html) announces every verified read. */
+  /* Live scanner (scan.html) announces every verified read. */
   root.addEventListener('prismdecoded', e => {
     const d = e && e.detail;
     if (!d || !d.bytes) return;

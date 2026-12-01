@@ -36,7 +36,7 @@
   "shortcuts": [
     {
       "name": "Scan a code",
-      "url": "./fast-camera.html",
+      "url": "./scan.html",
       "icons": [
         {
           "src": "brand/icon-192.png",

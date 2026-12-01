@@ -47,7 +47,7 @@ As a library: `import prism` → `prism.encode(payload, size=-1, ecc=1, mode=0)`
   (`Prism.encode`) on every tested case — same RS codewords, same shuffle,
   same padding, same header.
 - PNGs written by this port **decode to identical bytes in the live JS reader**
-  (`fast-reader.html` worker, run unmodified) on every case the live reader can
+  (`reader-lab.html` worker, run unmodified) on every case the live reader can
   handle (see limits below).
 - This decoder reads **PNGs created by the live JS creator** back to the exact
   original bytes, on the full test set: empty, 1 byte, text with `&` and
