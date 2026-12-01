@@ -434,6 +434,7 @@ Image readPng(const std::string &path) {
         const uint8_t *type = buf.data() + pos + 4;
         const uint8_t *data = buf.data() + pos + 8;
         if (!std::memcmp(type, "IHDR", 4)) {
+            if (clen < 13) throw Error("Not a PNG file");
             w = (int)be32(data); h = (int)be32(data + 4);
             depth = data[8]; ctype = data[9]; interlace = data[12];
         } else if (!std::memcmp(type, "IDAT", 4)) {
@@ -442,7 +443,7 @@ Image readPng(const std::string &path) {
         pos += 12 + clen;
     }
     int ch = ctype == 6 ? 4 : ctype == 2 ? 3 : ctype == 0 ? 1 : 0;
-    if (w <= 0 || h <= 0 || depth != 8 || !ch || interlace != 0 || idat.empty())
+    if (w <= 0 || h <= 0 || w > 20000 || h > 20000 || depth != 8 || !ch || interlace != 0 || idat.empty())
         throw Error("Unsupported PNG (need 8-bit gray/RGB/RGBA, non-interlaced)");
     size_t stride = (size_t)w * ch, rawlen = (stride + 1) * (size_t)h;
     std::vector<uint8_t> raw(rawlen);
