@@ -522,6 +522,7 @@ static int png_read(const char *path, Image *img, char *err, size_t errlen) {
         const uint8_t *type = buf + pos + 4;
         const uint8_t *data = buf + pos + 8;
         if (!memcmp(type, "IHDR", 4)) {
+            if (clen < 13) { free(idat); free(buf); return fail(err, errlen, "Not a PNG file"); }
             w = (int)be32(data); h = (int)be32(data + 4);
             depth = data[8]; ctype = data[9]; interlace = data[12];
         } else if (!memcmp(type, "IDAT", 4)) {
@@ -533,7 +534,7 @@ static int png_read(const char *path, Image *img, char *err, size_t errlen) {
     }
     free(buf);
     int ch = ctype == 6 ? 4 : ctype == 2 ? 3 : ctype == 0 ? 1 : 0;
-    if (w <= 0 || h <= 0 || depth != 8 || !ch || interlace != 0 || !idat) {
+    if (w <= 0 || h <= 0 || w > 20000 || h > 20000 || depth != 8 || !ch || interlace != 0 || !idat) {
         free(idat);
         return fail(err, errlen, "Unsupported PNG (need 8-bit gray/RGB/RGBA, non-interlaced)");
     }

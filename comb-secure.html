@@ -316,7 +316,7 @@ return {beginDecode:ms=>decodeDeadline=performance.now()+ms,CFG,SIZES,HEX,PAL,LA
       wipe(bytes); body = cat(head, ct);
     } else body = cat(M, Uint8Array.of(flags), bytes);
     if (!signWith) return body;
-    const pk = await subtle.importKey('jwk', signWith.privateJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const pk = signWith.privateKey || await subtle.importKey('jwk', signWith.privateJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
     const sig = new Uint8Array(await subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, pk, body));
     return cat(body, signWith.publicKey, sig);
   }
@@ -364,7 +364,11 @@ const $=id=>document.getElementById(id);let key=null,lastCode=null,lastPw='';
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const badge=(t,c)=>`<span class="chip ${c}">${esc(t)}</span>`;
 const trustedList=()=>{try{return JSON.parse(localStorage.getItem('prismSecureTrusted')||'[]')}catch(e){return[]}};
-async function getKey(){if(key)return key;const saved=localStorage.getItem('prismSecureKey');if(saved){const o=JSON.parse(saved);key={publicKey:Uint8Array.from(o.pub),privateJwk:o.jwk};}else{key=await PrismSecure.generateSigningKey();localStorage.setItem('prismSecureKey',JSON.stringify({pub:[...key.publicKey],jwk:key.privateJwk}));}
+const idb=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('comb-secure',1);q.onupgradeneeded=()=>q.result.createObjectStore('keys');q.onerror=()=>rej(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('keys',mode),r=fn(t.objectStore('keys'));t.oncomplete=()=>{d.close();res(r.result)};t.onerror=()=>{d.close();rej(t.error)}}});
+const sealOnly=jwk=>crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+const saveKey=async k=>{await idb('readwrite',s=>s.put({pub:k.publicKey,priv:k.privateKey},'signing'));try{localStorage.removeItem('prismSecureKey')}catch(e){}};
+window.clearSavedKey=async()=>{await idb('readwrite',s=>s.delete('signing'));try{localStorage.removeItem('prismSecureKey')}catch(e){}};
+async function getKey(){if(key)return key;const rec=await idb('readonly',s=>s.get('signing')).catch(()=>null);if(rec&&rec.priv&&rec.pub){key={publicKey:rec.pub,privateKey:rec.priv};}else{const legacy=localStorage.getItem('prismSecureKey');if(legacy){const o=JSON.parse(legacy);key={publicKey:Uint8Array.from(o.pub),privateJwk:o.jwk,privateKey:await sealOnly(o.jwk)};await saveKey(key);}else{key=await PrismSecure.generateSigningKey();key.privateKey=await sealOnly(key.privateJwk);await saveKey(key);}}
  $('fp').textContent=await PrismSecure.fingerprint(key.publicKey);return key;}
 async function myTrusted(){return key?[await PrismSecure.fingerprint(key.publicKey),...trustedList()]:trustedList();}
 function tab(m){$('paneMake').hidden=!m;$('paneOpen').hidden=m;$('tabMake').classList.toggle('on',m);$('tabOpen').classList.toggle('on',!m);}
@@ -423,11 +427,11 @@ $('scan').onclick=async()=>{try{if(!lastCode)throw Error('Create a code first');
 $('pick').onclick=()=>$('codefile').click();
 $('codefile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(window.pcSetText)pcSetText($('picked'),f.name);else $('picked').textContent=f.name;try{const bm=await createImageBitmap(f),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);await scanCanvas(c,$('pw2').value||undefined,await myTrusted())}catch(x){$('out').innerHTML=verdict('bad','✕','Could not read this image',esc(x.message))}};
 $('pw2').addEventListener('change',()=>{if(lastCode&&$('picked').textContent.startsWith('Using'))$('scan').onclick()});
-window.exportKeyText=async()=>{const k=await getKey();return JSON.stringify({type:'prism-secure-key',v:1,pub:[...k.publicKey],jwk:k.privateJwk,fingerprint:await PrismSecure.fingerprint(k.publicKey)})};
+window.exportKeyText=async()=>{const k=await getKey();if(!k.privateJwk)throw Error('This key is stored on this device and cannot be exported. Export is offered right after a key is created or imported.');return JSON.stringify({type:'prism-secure-key',v:1,pub:[...k.publicKey],jwk:k.privateJwk,fingerprint:await PrismSecure.fingerprint(k.publicKey)})};
 window.importKeyText=async t=>{const o=JSON.parse(t);if(o.type!=='prism-secure-key'||!o.jwk||!o.pub)throw Error('Not a Comb key file');const pub=Uint8Array.from(o.pub);
  const probe=await PrismSecure.seal(new Uint8Array([1,2,3]),{signWith:{publicKey:pub,privateJwk:o.jwk}});const r=await PrismSecure.open(probe,{});if(!r.signatureValid||r.signerFingerprint!==await PrismSecure.fingerprint(pub))throw Error('Key file is damaged or does not match');
- key={publicKey:pub,privateJwk:o.jwk};localStorage.setItem('prismSecureKey',JSON.stringify({pub:[...pub],jwk:o.jwk}));$('fp').textContent=await PrismSecure.fingerprint(pub);return $('fp').textContent};
-$('expkey').onclick=async()=>{const b=new Blob([await exportKeyText()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='prism-secure-key.json';a.click();};
+ key={publicKey:pub,privateJwk:o.jwk,privateKey:await sealOnly(o.jwk)};await saveKey(key);$('fp').textContent=await PrismSecure.fingerprint(pub);return $('fp').textContent};
+$('expkey').onclick=async()=>{let t;try{t=await exportKeyText()}catch(x){$('info').innerHTML=badge(x.message,'bad');return}const b=new Blob([t],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='prism-secure-key.json';a.click();};
 $('impkey').onclick=()=>$('impfile').click();
 $('impfile').onchange=async e=>{try{const fp=await importKeyText(await e.target.files[0].text());$('info').innerHTML=badge('Key imported: '+fp,'ok')}catch(x){$('info').innerHTML=badge(x.message,'bad')}};
 /* self test used by headless runs */
@@ -445,8 +449,8 @@ window.selfTest=async function(){const L=[];const ok=(n,v)=>L.push((v?'PASS ':'F
  const env=await PrismSecure.seal(new TextEncoder().encode(msg),{signWith:key});env[10]^=1;const fc=Prism.encode(env,{ecc:1,mode:0,type:1});const cv=document.createElement('canvas');Prism.render(fc,8,cv);
  const o5=await scanCanvas(cv,undefined,[]);ok('tampered signed code rejected',o5.signatureValid===false&&!o5.bytes&&$('out').innerText.includes('invalid'));
  ok('meter flags weak password',PrismSecure.strength('password').level===0&&PrismSecure.strength(PrismSecure.generatePassphrase()).level===4);$('pw').value='password';meter();ok('meter shows warning in page',$('meter').innerText.includes('weak'));
- ok('argon2id active in page',PrismSecure.hasArgon2());
- const fp0=await PrismSecure.fingerprint(key.publicKey),txt=await exportKeyText();localStorage.clear();key=null;$('fp').textContent='none yet';const fp1=await importKeyText(txt);ok('key export then import restores same key',fp0===fp1);
+ ok('argon2id active in page',PrismSecure.hasArgon2());ok('private key is not kept in localStorage',localStorage.getItem('prismSecureKey')===null&&!JSON.stringify(Object.assign({},localStorage)).includes('"d"'));
+ const fp0=await PrismSecure.fingerprint(key.publicKey),txt=await exportKeyText();localStorage.clear();await clearSavedKey();key=null;$('fp').textContent='none yet';const fp1=await importKeyText(txt);ok('key export then import restores same key',fp0===fp1);
  $('dolock').checked=false;$('dosign').checked=true;await $('make').onclick();const o6=await scanCanvas($('code'),undefined,[fp0]);ok('imported key signs trusted code',o6.trusted);
  let bad=false;try{const j=JSON.parse(txt);j.jwk.d=j.jwk.d.slice(0,-2)+'AA';await importKeyText(JSON.stringify(j))}catch(e){bad=true}ok('mismatched key file rejected',bad);
  }catch(e){L.push('FAIL exception '+e.message)}
